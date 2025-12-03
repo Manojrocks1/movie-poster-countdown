@@ -1,0 +1,285 @@
+                                                    "✅ MoviePoster.html"
+
+<!DOCTYPE html>
+<html lang="en">
+  <!-- 
+    HTML Document Declaration: Declares this as an HTML5 document.
+    lang="en": Specifies English as the primary language for accessibility and SEO.
+  -->
+  <head>
+    <!-- 
+      Character Encoding: Ensures proper rendering of text characters like special symbols.
+    -->
+    <meta charset="UTF-8" />
+    <!-- 
+      Page Title: Appears in browser tabs and search results. Important for SEO.
+    -->
+    <title>Movie Release Countdown</title>
+    <!-- 
+      External CSS: Links to moviePoster.css file containing all visual styles 
+      (glassmorphism effects, layout, colors, animations).
+    -->
+    <link rel="stylesheet" href="moviePoster.css" />
+  </head>
+  <body>
+    <!-- 
+      Main Container: .glass-card class creates the frosted glass effect 
+      using backdrop-filter and background blur (styled in CSS).
+    -->
+    <div class="glass-card">
+      <!-- 
+        Background Poster: Full-page movie poster image that serves as visual backdrop.
+        class="poster": Styles image to cover container with object-fit: cover.
+      -->
+      <img src="bg.jpeg" alt="Movie Poster" class="poster" />
+
+      <!-- 
+        Movie Title: Displays the official movie name with styling for prominence.
+      -->
+      <h2 class="title">Upcoming Movie: Akanda 2 - The Thandaavam</h2>
+      
+      <!-- 
+        Release Info: Shows exact release date. JavaScript will use this for countdown calculation.
+      -->
+      <p class="release-date">Releasing on:05 Dec 2025</p>
+
+      <!-- 
+        Countdown Display: Initially shows "Loading...". JavaScript in MoviePoster.js 
+        will update this element every second with remaining time (days, hours, minutes, seconds).
+        Common countdown logic: Calculates difference between now and target date, 
+        then formats as D HH:MM:SS [web:1][web:9].
+      -->
+      <h1 id="countdown">Loading...</h1>
+
+      <!-- 
+        Call-to-Action Button: External link to BookMyShow for ticket booking.
+        target="_blank": Opens in new tab to keep users on this promotional page.
+        class="btn": Styled as prominent button (likely gradient, hover effects in CSS).
+      -->
+      <a href="https://in.bookmyshow.com/" target="_blank" class="btn">
+        Book Tickets
+      </a>
+      
+      <!-- 
+        Promotional Text: Creates emotional connection with devotional movie theme.
+        Uses <strong> for emphasis on key spiritual messaging.
+      -->
+      <p class="devotional">
+        <strong
+          >Blessings await as the divine story unfolds on the big
+          screen.</strong
+        >
+        Experience the power, faith, and spiritual energy that this sacred
+        journey brings. Let the light of devotion guide you as you join millions
+        awaiting this divine release.
+      </p>
+    </div>
+
+    <!-- 
+      JavaScript File: Loads MoviePoster.js last so DOM elements exist.
+      This file contains:
+      1. Parse release date from "05 Dec 2025"
+      2. setInterval() loop updating #countdown every 1000ms
+      3. Math calculations for days/hours/minutes/seconds remaining
+      4. clearInterval() when countdown reaches 0 [web:1][web:3].
+    -->
+    <script src="MoviePoster.js"></script>
+  </body>
+</html>
+ 
+                                             "moviePoster.css"
+Code:
+   /* Background */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55); /* dark overlay */
+  backdrop-filter: blur(10px);
+  z-index: -1;
+}
+body {
+  margin: 0;
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  background: url('bg.jpg') no-repeat center/cover;
+  /* overflow: hidden; */
+}
+
+/* Glass Card */
+.glass-card {
+    height: auto;
+    min-height: auto;
+    width: 330px;
+    padding-bottom: 30px;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+
+  /* Glass effect */
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+
+  /* Glow + shadow */
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.18),
+              0 8px 25px rgba(0, 0, 0, 0.35);
+
+  /* Animation */
+  animation: float 4s ease-in-out infinite,
+             glow 3s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Glow Animation */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 
+      0 0 25px rgba(255, 255, 255, 0.15),
+      0 10px 30px rgba(0,0,0,0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 35px rgba(255, 255, 255, 0.35),
+      0 15px 40px rgba(0,0,0,0.45);
+  }
+}
+
+/* Poster */
+.poster {
+  width: 100%;
+  border-radius: 14px;
+  height: auto;
+  margin-bottom: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Title */
+.title {
+  font-size: 22px;
+  color: #fff;
+  margin: 10px 0;
+}
+
+/* Release date */
+.release-date {
+  font-size: 14px;
+  color: #eee;
+  margin-bottom: 15px;
+}
+
+/* Countdown text */
+#countdown {
+  font-size: 28px;
+  margin: 15px 0;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: rgba(255, 0, 72, 0.85);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: 0.3s;
+  backdrop-filter: blur(5px);
+}
+
+.btn:hover {
+  background: rgba(255, 0, 72, 1);
+  transform: translateY(-3px);
+}
+
+.devotional {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+  max-width: 86%;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.95;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+  font-weight: 400;
+}
+
+/* Emphasize the first sentence (optional) */
+.devotional strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+                                                   "MoviePoster.js"
+Code:
+   // =====================================================
+// MOVIE RELEASE COUNTDOWN TIMER - MoviePoster.js
+// =====================================================
+// This script creates a live countdown to the movie release date shown in HTML.
+// Updates every second until release, then shows "Released!" message.
+// Perfect for promotional landing pages
+
+// TARGET DATE: Movie release timestamp (Dec 05, 2025 at midnight).
+// .getTime() converts Date object to milliseconds since Jan 1, 1970 (Unix epoch).
+const releaseDate = new Date("Dec 05, 2025 00:00:00").getTime();
+
+// DOM REFERENCE: Gets the <h1 id="countdown"> element from HTML to update display.
+const countdownEl = document.getElementById("countdown");
+
+// MAIN COUNTDOWN LOOP: Runs every 1000ms (1 second) using setInterval.
+// Continues indefinitely until manually stopped or page closes 
+setInterval(() => {
+  // CURRENT TIME: Get milliseconds for right now.
+  const now = new Date().getTime();
+  
+  // TIME REMAINING: Subtract current time from release time (positive = future).
+  const diff = releaseDate - now;
+
+  // RELEASE CHECK: If time difference <= 0, movie is out! Stop countdown.
+  if (diff <= 0) {
+    countdownEl.textContent = "🎉 Released!";
+    return;  // Exit early - no more updates needed.
+  }
+
+  // DAYS CALCULATION: Total milliseconds ÷ (1000ms × 60s × 60m × 24h) = whole days.
+  // Math.floor() removes decimals for integer days.
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  
+  // HOURS CALCULATION: Remaining hours after days removed.
+  // (diff ÷ hours) % 24 = remainder after full days (0-23 hours).
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  
+  // MINUTES CALCULATION: Remaining minutes after hours removed (0-59).
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  
+  // SECONDS CALCULATION: Remaining seconds after minutes removed (0-59).
+  const secs = Math.floor((diff / 1000) % 60);
+
+  // DISPLAY UPDATE: Format as "Xd Yh Zm Ws" and set inner text.
+  // textContent is safer than innerHTML (no HTML parsing).
+  countdownEl.textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
+  
+  // LOOP AUTOMATIC: setInterval calls this function again after 1000ms.
+}, 1000);  // 1000 = 1 second interval 

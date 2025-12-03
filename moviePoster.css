@@ -1,0 +1,142 @@
+/* Background */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55); /* dark overlay */
+  backdrop-filter: blur(10px);
+  z-index: -1;
+}
+body {
+  margin: 0;
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  background: url('bg.jpg') no-repeat center/cover;
+  /* overflow: hidden; */
+}
+
+/* Glass Card */
+.glass-card {
+    height: auto;
+    min-height: auto;
+    width: 330px;
+    padding-bottom: 30px;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+
+  /* Glass effect */
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+
+  /* Glow + shadow */
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.18),
+              0 8px 25px rgba(0, 0, 0, 0.35);
+
+  /* Animation */
+  animation: float 4s ease-in-out infinite,
+             glow 3s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Glow Animation */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 
+      0 0 25px rgba(255, 255, 255, 0.15),
+      0 10px 30px rgba(0,0,0,0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 35px rgba(255, 255, 255, 0.35),
+      0 15px 40px rgba(0,0,0,0.45);
+  }
+}
+
+/* Poster */
+.poster {
+  width: 100%;
+  border-radius: 14px;
+  height: auto;
+  margin-bottom: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Title */
+.title {
+  font-size: 22px;
+  color: #fff;
+  margin: 10px 0;
+}
+
+/* Release date */
+.release-date {
+  font-size: 14px;
+  color: #eee;
+  margin-bottom: 15px;
+}
+
+/* Countdown text */
+#countdown {
+  font-size: 28px;
+  margin: 15px 0;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: rgba(255, 0, 72, 0.85);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: 0.3s;
+  backdrop-filter: blur(5px);
+}
+
+.btn:hover {
+  background: rgba(255, 0, 72, 1);
+  transform: translateY(-3px);
+}
+
+.devotional {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+  max-width: 86%;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.95;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+  font-weight: 400;
+}
+
+/* Emphasize the first sentence (optional) */
+.devotional strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
